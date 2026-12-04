@@ -95,10 +95,20 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: tag, label: Tag, widget: string, hint: "Short label, e.g. Laravel" }
               - { name: featured, label: Featured (full-width card), widget: boolean, default: false }
-              - { name: description, label: Description, widget: text }
+              - { name: summary, label: Short summary (on the card), widget: text }
+              - name: description
+                label: Full description (shown when the card is clicked)
+                widget: list
+                field: { name: paragraph, label: Paragraph, widget: text }
+              - name: features
+                label: Key features
+                widget: list
+                required: false
+                field: { name: feature, label: Feature, widget: text }
               - name: stack
                 label: Tech stack
                 widget: list
+                required: false
                 field: { name: tech, label: Technology, widget: string }
               - { name: live, label: Live site URL, widget: string, required: false }
               - { name: repo, label: Code (GitHub) URL, widget: string, required: false }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import content from './content.json'
 
 // Site content is edited from the admin page (/admin) or directly in src/content.json
@@ -216,7 +216,85 @@ function Skills() {
   )
 }
 
+function ProjectLinks({ p }) {
+  if (!p.live && !p.repo) return null
+  return (
+    <div className="project-links">
+      {p.live && (
+        <a href={p.live} target="_blank" rel="noreferrer">
+          Live site <Icon name="arrow" />
+        </a>
+      )}
+      {p.repo && (
+        <a href={p.repo} target="_blank" rel="noreferrer">
+          <Icon name="github" /> Code
+        </a>
+      )}
+    </div>
+  )
+}
+
+function ProjectDialog({ project, onClose }) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const d = ref.current
+    if (project && d && !d.open) d.showModal()
+  }, [project])
+
+  return (
+    <dialog
+      ref={ref}
+      className="project-dialog"
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && ref.current.close()}
+      aria-labelledby="project-dialog-title"
+    >
+      {project && (
+        <div className="dialog-body">
+          <div className="dialog-head">
+            <div>
+              <span className="tag">{project.tag}</span>
+              <h3 id="project-dialog-title">{project.title}</h3>
+            </div>
+            <button className="icon-btn" onClick={() => ref.current.close()} aria-label="Close">
+              <Icon name="close" />
+            </button>
+          </div>
+          <p className="dialog-summary">{project.summary}</p>
+          {(project.description || []).map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+          {project.features?.length > 0 && (
+            <>
+              <h4>Key features</h4>
+              <ul className="feature-list">
+                {project.features.map((f, i) => (
+                  <li key={i}>{f}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {project.stack?.length > 0 && (
+            <>
+              <h4>Built with</h4>
+              <ul className="chips">
+                {project.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <ProjectLinks p={project} />
+        </div>
+      )}
+    </dialog>
+  )
+}
+
 function Projects() {
+  const [open, setOpen] = useState(null)
+
   return (
     <Section id="projects" kicker={kicker('projects')} title="Things I've built">
       <div className="projects-grid">
@@ -226,28 +304,24 @@ function Projects() {
               <span className="tag">{p.tag}</span>
               {p.featured && <span className="tag tag-accent">Featured</span>}
             </div>
-            <h3>{p.title}</h3>
-            <p>{p.description}</p>
+            <h3>
+              <button className="project-open" onClick={() => setOpen(p)}>
+                {p.title}
+              </button>
+            </h3>
+            <p>{p.summary}</p>
             <ul className="stack">
-              {p.stack.map((s) => (
+              {(p.stack || []).slice(0, 5).map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
-            <div className="project-links">
-              {p.live && (
-                <a href={p.live} target="_blank" rel="noreferrer">
-                  Live site <Icon name="arrow" />
-                </a>
-              )}
-              {p.repo && (
-                <a href={p.repo} target="_blank" rel="noreferrer">
-                  <Icon name="github" /> Code
-                </a>
-              )}
-            </div>
+            <span className="project-more">
+              View details <Icon name="arrow" />
+            </span>
           </article>
         ))}
       </div>
+      <ProjectDialog project={open} onClose={() => setOpen(null)} />
     </Section>
   )
 }

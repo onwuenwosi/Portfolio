@@ -639,3 +639,148 @@
     flex-direction: column;
   }
 }
+
+/* Clickable project cards: the title button's hit area covers the whole card */
+.project {
+  position: relative;
+  cursor: pointer;
+}
+
+.project-open {
+  all: unset;
+  cursor: pointer;
+}
+
+.project-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-open:focus-visible {
+  outline: none;
+}
+
+.project:has(.project-open:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.project:hover .project-more .icon {
+  transform: translate(2px, -2px);
+}
+
+.project-more .icon {
+  transition: transform 0.15s;
+}
+
+/* Project details dialog */
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.project-dialog {
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.35);
+}
+
+.project-dialog::backdrop {
+  background: rgba(10, 12, 14, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.project-dialog[open] {
+  animation: dialog-in 0.2s ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.dialog-body {
+  padding: 32px;
+  display: grid;
+  gap: 16px;
+}
+
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dialog-head h3 {
+  font-size: 1.9rem;
+  margin-top: 10px;
+}
+
+.dialog-summary {
+  font-size: 1.1rem;
+  color: var(--text-h);
+}
+
+.dialog-body h4 {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dialog-body .chips {
+  margin-top: 0;
+}
+
+.feature-list {
+  display: grid;
+  gap: 10px;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.feature-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 600px) {
+  .dialog-body {
+    padding: 22px 18px;
+  }
+  .dialog-head h3 {
+    font-size: 1.5rem;
+  }
+}
