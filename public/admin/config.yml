@@ -1,0 +1,122 @@
+# Admin panel for the portfolio: https://onwuenwosi.github.io/Portfolio/admin/
+# Every "Save" commits src/content.json to GitHub, which redeploys the site.
+
+backend:
+  name: github
+  repo: onwuenwosi/Portfolio
+  branch: main
+  commit_messages:
+    update: "Update portfolio content via admin"
+
+site_url: https://onwuenwosi.github.io/Portfolio/
+display_url: https://onwuenwosi.github.io/Portfolio/
+
+media_folder: public/uploads
+public_folder: /Portfolio/uploads
+
+editor:
+  preview: false
+
+collections:
+  - name: site
+    label: Portfolio
+    icon: person
+    files:
+      - name: content
+        label: Site content
+        file: src/content.json
+        format: json
+        fields:
+          - name: profile
+            label: Profile & hero
+            widget: object
+            collapsed: false
+            fields:
+              - { name: name, label: Full name, widget: string }
+              - { name: initials, label: Initials (logo), widget: string, hint: "Two letters shown in the logo" }
+              - { name: role, label: Job title, widget: string }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: available, label: Show "Open to opportunities" badge, widget: boolean, default: true }
+              - { name: headline, label: Headline, widget: string, hint: "The big grey line under 'Hi, I'm …'" }
+              - { name: intro, label: Intro paragraph, widget: text }
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: resumeUrl, label: CV / résumé link, widget: string, required: false, hint: "Leave empty to hide the Résumé button" }
+              - name: socials
+                label: Social links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Name, widget: string, hint: "e.g. LinkedIn, GitHub, X" }
+                  - { name: url, label: URL, widget: string }
+
+          - name: about
+            label: About — paragraphs
+            widget: list
+            field: { name: paragraph, label: Paragraph, widget: text }
+
+          - name: stats
+            label: About — number cards
+            widget: list
+            summary: "{{fields.value}} — {{fields.label}}"
+            fields:
+              - { name: value, label: Number, widget: string, hint: "e.g. 4 yrs, 24 h, 2" }
+              - { name: label, label: Caption, widget: string }
+
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{fields.role}} · {{fields.company}}"
+            hint: "Newest first. Drag to reorder."
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: company, label: Company, widget: string }
+              - { name: period, label: Period, widget: string, required: false, hint: "e.g. Apr 2025 — Present" }
+              - name: points
+                label: Highlights
+                widget: list
+                field: { name: point, label: Highlight, widget: text }
+
+          - name: skills
+            label: Skills
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: Group name, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+
+          - name: projects
+            label: Projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: tag, label: Tag, widget: string, hint: "Short label, e.g. Laravel" }
+              - { name: featured, label: Featured (full-width card), widget: boolean, default: false }
+              - { name: description, label: Description, widget: text }
+              - name: stack
+                label: Tech stack
+                widget: list
+                field: { name: tech, label: Technology, widget: string }
+              - { name: live, label: Live site URL, widget: string, required: false }
+              - { name: repo, label: Code (GitHub) URL, widget: string, required: false }
+
+          - name: education
+            label: Education
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Qualification, widget: string }
+              - { name: place, label: School, widget: string }
+              - { name: period, label: Period, widget: string, required: false }
+
+          - name: certifications
+            label: Certifications
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Course / certificate, widget: string }
+              - { name: issuer, label: Issuer, widget: string }
+              - { name: year, label: Year, widget: string }

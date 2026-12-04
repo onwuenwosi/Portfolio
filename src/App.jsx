@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
-import {
+import content from './content.json'
+
+// Site content is edited from the admin page (/admin) or directly in src/content.json
+const {
   profile,
-  about,
-  stats,
-  skills,
-  projects,
-  experience,
-  education,
-  certifications,
-} from './data.js'
+  about = [],
+  stats = [],
+  skills = [],
+  projects = [],
+  experience = [],
+  education = [],
+  certifications = [],
+} = content
 import './App.css'
 
 const NAV = [
