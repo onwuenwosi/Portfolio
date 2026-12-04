@@ -1,14 +1,30 @@
 import { useEffect, useState } from 'react'
-import { profile, about, stats, skills, projects, experience } from './data.js'
+import {
+  profile,
+  about,
+  stats,
+  skills,
+  projects,
+  experience,
+  education,
+  certifications,
+} from './data.js'
 import './App.css'
 
 const NAV = [
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
   experience.length > 0 && { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  projects.length > 0 && { id: 'projects', label: 'Projects' },
+  education.length + certifications.length > 0 && { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ].filter(Boolean)
+
+// "02 — Experience" etc., numbered by position in NAV
+const kicker = (id) => {
+  const i = NAV.findIndex((n) => n.id === id)
+  return `${String(i + 1).padStart(2, '0')} — ${NAV[i].label}`
+}
 
 function Icon({ name }) {
   const paths = {
@@ -158,7 +174,7 @@ function Section({ id, kicker, title, children }) {
 
 function About() {
   return (
-    <Section id="about" kicker="01 — About" title="A little about me">
+    <Section id="about" kicker={kicker('about')} title="A little about me">
       <div className="about-grid">
         <div className="prose">
           {about.map((p, i) => (
@@ -180,7 +196,7 @@ function About() {
 
 function Skills() {
   return (
-    <Section id="skills" kicker="02 — Skills" title="What I work with">
+    <Section id="skills" kicker={kicker('skills')} title="What I work with">
       <div className="skills-grid">
         {skills.map((g) => (
           <div className="card" key={g.group}>
@@ -199,7 +215,7 @@ function Skills() {
 
 function Projects() {
   return (
-    <Section id="projects" kicker="03 — Projects" title="Things I've built">
+    <Section id="projects" kicker={kicker('projects')} title="Things I've built">
       <div className="projects-grid">
         {projects.map((p) => (
           <article className={`card project ${p.featured ? 'featured' : ''}`} key={p.title}>
@@ -235,7 +251,7 @@ function Projects() {
 
 function Experience() {
   return (
-    <Section id="experience" kicker="04 — Experience" title="Where I've worked">
+    <Section id="experience" kicker={kicker('experience')} title="Where I've worked">
       <ol className="timeline">
         {experience.map((e) => (
           <li key={e.role + e.company}>
@@ -243,7 +259,7 @@ function Experience() {
               <h3>
                 {e.role} <span className="muted">· {e.company}</span>
               </h3>
-              <span className="period">{e.period}</span>
+              {e.period && <span className="period">{e.period}</span>}
             </div>
             <ul>
               {e.points.map((pt, i) => (
@@ -257,13 +273,47 @@ function Experience() {
   )
 }
 
+function Education() {
+  return (
+    <Section id="education" kicker={kicker('education')} title="Education & certifications">
+      <div className="edu-grid">
+        <div>
+          <h3 className="sub">Education</h3>
+          <ul className="edu-list">
+            {education.map((e) => (
+              <li key={e.title}>
+                <strong>{e.title}</strong>
+                <span>{e.place}</span>
+                <span className="period">{e.period}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="sub">Certifications</h3>
+          <ul className="cert-list">
+            {certifications.map((c) => (
+              <li key={c.title}>
+                <span className="cert-title">{c.title}</span>
+                <span className="period">
+                  {c.issuer} · {c.year}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 function Contact() {
   return (
-    <Section id="contact" kicker={`${experience.length > 0 ? '05' : '04'} — Contact`} title="Let's build something">
+    <Section id="contact" kicker={kicker('contact')} title="Let's build something">
       <div className="contact card">
         <p className="lead">
-          I'm open to full-time roles, freelance projects and collaborations — especially in
-          healthcare tech. The quickest way to reach me is below.
+          I'm open to backend and full-stack roles, freelance projects and collaborations —
+          especially in healthcare tech. Email is the quickest way to reach me.
         </p>
         <div className="cta">
           {profile.email && (
@@ -298,9 +348,10 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Projects />
         {experience.length > 0 && <Experience />}
+        <Skills />
+        {projects.length > 0 && <Projects />}
+        {education.length + certifications.length > 0 && <Education />}
         <Contact />
       </main>
       <footer className="footer">
