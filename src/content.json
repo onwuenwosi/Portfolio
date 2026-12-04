@@ -176,6 +176,36 @@
       ],
       "live": "",
       "repo": ""
+    },
+    {
+      "title": "Vehicle Daily Tax",
+      "tag": "Java · SIWES project",
+      "featured": false,
+      "summary": "A system for collecting and enforcing daily vehicle tax — owners register vehicles and buy tickets online, and enforcement staff confirm payment by scanning a QR code.",
+      "description": [
+        "Vehicle owners register their vehicles, buy daily tax tickets for any number of days and pay through a simulated Remita gateway. Each paid ticket gets a QR code and ticket number that enforcement officers can scan or type in the field to confirm it is valid.",
+        "I built it in plain Java with no framework — the JDK's built-in HTTP server, JDBC and PostgreSQL on the back end, and plain HTML, vanilla JavaScript and Tailwind on the front end. It runs fully offline, with the database tables and demo data created on start-up."
+      ],
+      "features": [
+        "Owner registration with generated Owner and Vehicle IDs, and an owner portal for their own vehicles and tickets",
+        "Ticket purchase priced by vehicle type and number of days, with no overlapping tickets for the same vehicle",
+        "Demo Remita payment flow (RRR, card, bank transfer and USSD) behind a payment-gateway interface, so a live client can replace it",
+        "QR code on every paid ticket, confirmed by camera scan, image scan, ticket number or RRR — every check is logged",
+        "Fines that automatically suspend a vehicle until paid online, collected in cash or waived by an admin",
+        "Separate owner and staff logins, with Administrator and Enforcement officer roles and staff account management"
+      ],
+      "stack": [
+        "Java 21",
+        "JDK HttpServer",
+        "JDBC",
+        "PostgreSQL",
+        "Maven",
+        "ZXing (QR codes)",
+        "JavaScript",
+        "Tailwind CSS"
+      ],
+      "live": "",
+      "repo": ""
     }
   ],
   "education": [
