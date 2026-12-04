@@ -1,122 +1,313 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useState } from 'react'
+import { profile, about, stats, skills, projects, experience } from './data.js'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const NAV = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  experience.length > 0 && { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+].filter(Boolean)
 
+function Icon({ name }) {
+  const paths = {
+    arrow: <path d="M7 17 17 7M8 7h9v9" />,
+    github: (
+      <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+    ),
+    mail: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </>
+    ),
+    sun: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </>
+    ),
+    moon: <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />,
+    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+    close: <path d="M6 6l12 12M18 6 6 18" />,
+  }
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#documentation-icon`}></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#social-icon`}></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#github-icon`}></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#discord-icon`}></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#x-icon`}></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#bluesky-icon`}></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      {paths[name]}
+    </svg>
   )
 }
 
-export default App
+function useTheme() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('theme') || null
+    } catch {
+      return null
+    }
+  })
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme) root.dataset.theme = theme
+    else delete root.dataset.theme
+    try {
+      if (theme) localStorage.setItem('theme', theme)
+    } catch {
+      /* storage unavailable */
+    }
+  }, [theme])
+  const isDark = () =>
+    theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+  return [isDark, () => setTheme(isDark() ? 'light' : 'dark')]
+}
+
+function Header() {
+  const [open, setOpen] = useState(false)
+  const [isDark, toggle] = useTheme()
+
+  return (
+    <header className="header">
+      <div className="container header-inner">
+        <a href="#top" className="brand" aria-label="Back to top">
+          <span className="monogram">{profile.initials}</span>
+          <span className="brand-name">{profile.name}</span>
+        </a>
+        <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} onClick={() => setOpen(false)}>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <button
+            className="icon-btn"
+            onClick={toggle}
+            aria-label="Toggle colour theme"
+          >
+            <Icon name={isDark() ? 'sun' : 'moon'} />
+          </button>
+          <button
+            className="icon-btn menu-btn"
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+            aria-expanded={open}
+          >
+            <Icon name={open ? 'close' : 'menu'} />
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="container">
+        {profile.available && (
+          <p className="badge">
+            <span className="dot" /> Open to opportunities
+          </p>
+        )}
+        <p className="eyebrow">
+          {profile.role}
+          {profile.location && ` · ${profile.location}`}
+        </p>
+        <h1>
+          Hi, I'm {profile.name.split(' ')[0]}.<br />
+          <span className="muted">{profile.headline}</span>
+        </h1>
+        <p className="lead">{profile.intro}</p>
+        <div className="cta">
+          <a className="btn btn-primary" href="#projects">
+            See my work
+          </a>
+          {profile.email ? (
+            <a className="btn" href={`mailto:${profile.email}`}>
+              <Icon name="mail" /> Get in touch
+            </a>
+          ) : (
+            <a className="btn" href="#contact">
+              Get in touch
+            </a>
+          )}
+          {profile.resumeUrl && (
+            <a className="btn btn-ghost" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+              Résumé <Icon name="arrow" />
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Section({ id, kicker, title, children }) {
+  return (
+    <section className="section" id={id}>
+      <div className="container">
+        <p className="kicker">{kicker}</p>
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <Section id="about" kicker="01 — About" title="A little about me">
+      <div className="about-grid">
+        <div className="prose">
+          {about.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+        <dl className="stats">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Section>
+  )
+}
+
+function Skills() {
+  return (
+    <Section id="skills" kicker="02 — Skills" title="What I work with">
+      <div className="skills-grid">
+        {skills.map((g) => (
+          <div className="card" key={g.group}>
+            <h3>{g.group}</h3>
+            <ul className="chips">
+              {g.items.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Projects() {
+  return (
+    <Section id="projects" kicker="03 — Projects" title="Things I've built">
+      <div className="projects-grid">
+        {projects.map((p) => (
+          <article className={`card project ${p.featured ? 'featured' : ''}`} key={p.title}>
+            <div className="project-top">
+              <span className="tag">{p.tag}</span>
+              {p.featured && <span className="tag tag-accent">Featured</span>}
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <ul className="stack">
+              {p.stack.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <div className="project-links">
+              {p.live && (
+                <a href={p.live} target="_blank" rel="noreferrer">
+                  Live site <Icon name="arrow" />
+                </a>
+              )}
+              {p.repo && (
+                <a href={p.repo} target="_blank" rel="noreferrer">
+                  <Icon name="github" /> Code
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+function Experience() {
+  return (
+    <Section id="experience" kicker="04 — Experience" title="Where I've worked">
+      <ol className="timeline">
+        {experience.map((e) => (
+          <li key={e.role + e.company}>
+            <div className="timeline-head">
+              <h3>
+                {e.role} <span className="muted">· {e.company}</span>
+              </h3>
+              <span className="period">{e.period}</span>
+            </div>
+            <ul>
+              {e.points.map((pt, i) => (
+                <li key={i}>{pt}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  )
+}
+
+function Contact() {
+  return (
+    <Section id="contact" kicker={`${experience.length > 0 ? '05' : '04'} — Contact`} title="Let's build something">
+      <div className="contact card">
+        <p className="lead">
+          I'm open to full-time roles, freelance projects and collaborations — especially in
+          healthcare tech. The quickest way to reach me is below.
+        </p>
+        <div className="cta">
+          {profile.email && (
+            <a className="btn btn-primary" href={`mailto:${profile.email}`}>
+              <Icon name="mail" /> {profile.email}
+            </a>
+          )}
+          {profile.socials.map((s) => (
+            <a
+              key={s.label}
+              className={`btn ${profile.email ? '' : 'btn-primary'}`}
+              href={s.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {s.label === 'GitHub' && <Icon name="github" />} {s.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <a className="skip" href="#about">
+        Skip to content
+      </a>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        {experience.length > 0 && <Experience />}
+        <Contact />
+      </main>
+      <footer className="footer">
+        <div className="container">
+          © {new Date().getFullYear()} {profile.name} · Built with React &amp; Vite
+        </div>
+      </footer>
+    </>
+  )
+}
