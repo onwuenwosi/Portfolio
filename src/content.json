@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Chinweokwu Onwuenwosi",
+    "name": "Chinweokwu Onwuenwosi Onyisi",
     "initials": "CO",
     "role": "Backend-focused Full-Stack Developer",
     "location": "Warri, Nigeria",
@@ -39,6 +39,41 @@
       "label": "Target fix time for critical incidents"
     }
   ],
+  "experience": [
+    {
+      "role": "Full-Stack Developer",
+      "company": "Bravo Health Limited",
+      "period": "Apr 2025 — Present",
+      "points": [
+        "Part of the team that develops, maintains and deploys Healthwyse and the LMS application.",
+        "Build and maintain Laravel back ends with RESTful APIs, secure authentication and third-party integrations.",
+        "Design and optimise MySQL and PostgreSQL databases through indexing, query optimisation and schema design, while protecting patient data.",
+        "Follow secure coding practices aligned with NDPR and healthcare data protection standards.",
+        "Take part in deployments, go-lives, client onboarding and code reviews in Agile sprints with frontend, DevOps and QA teams."
+      ]
+    },
+    {
+      "role": "Technical Support Specialist",
+      "company": "Bravo Health Limited",
+      "period": "",
+      "points": [
+        "First point of contact for Healthwyse and LMS clients by phone, email and chat.",
+        "Troubleshoot and resolve system failures, escalating availability-critical issues to the Lead Developer.",
+        "Resolve critical issues within 24 hours and non-critical issues within 48 hours, with root cause analysis and preventive fixes.",
+        "Support remote sessions via AnyDesk and UltraViewer, and document every case, fix and system change."
+      ]
+    },
+    {
+      "role": "Pharmacy Technician",
+      "company": "Lily Hospitals",
+      "period": "Jun 2021 — Mar 2025",
+      "points": [
+        "Prepared and dispensed prescriptions accurately, including extemporaneous compounding.",
+        "Served patients and HMO clients daily using point-of-sale software.",
+        "Ordered and stocked medications, kept the chronic medication register and monitored antibiotic use."
+      ]
+    }
+  ],
   "skills": [
     {
       "group": "Back end",
@@ -74,41 +109,6 @@
         "Client onboarding",
         "Documentation",
         "R (Tidyverse)"
-      ]
-    }
-  ],
-  "experience": [
-    {
-      "role": "Full-Stack Developer",
-      "company": "Bravo Health Limited",
-      "period": "Apr 2025 — Present",
-      "points": [
-        "Part of the team that develops, maintains and deploys Healthwyse and the LMS application.",
-        "Build and maintain Laravel back ends with RESTful APIs, secure authentication and third-party integrations.",
-        "Design and optimise MySQL and PostgreSQL databases through indexing, query optimisation and schema design, while protecting patient data.",
-        "Follow secure coding practices aligned with NDPR and healthcare data protection standards.",
-        "Take part in deployments, go-lives, client onboarding and code reviews in Agile sprints with frontend, DevOps and QA teams."
-      ]
-    },
-    {
-      "role": "Technical Support Specialist",
-      "company": "Bravo Health Limited",
-      "period": "",
-      "points": [
-        "First point of contact for Healthwyse and LMS clients by phone, email and chat.",
-        "Troubleshoot and resolve system failures, escalating availability-critical issues to the Lead Developer.",
-        "Resolve critical issues within 24 hours and non-critical issues within 48 hours, with root cause analysis and preventive fixes.",
-        "Support remote sessions via AnyDesk and UltraViewer, and document every case, fix and system change."
-      ]
-    },
-    {
-      "role": "Pharmacy Technician",
-      "company": "Lily Hospitals",
-      "period": "Jun 2021 — Mar 2025",
-      "points": [
-        "Prepared and dispensed prescriptions accurately, including extemporaneous compounding.",
-        "Served patients and HMO clients daily using point-of-sale software.",
-        "Ordered and stocked medications, kept the chronic medication register and monitored antibiotic use."
       ]
     }
   ],
