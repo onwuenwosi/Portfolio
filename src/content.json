@@ -5,8 +5,8 @@
     "role": "Backend-focused Full-Stack Developer",
     "location": "Warri, Nigeria",
     "available": true,
-    "headline": "I build secure PHP back ends for healthcare software.",
-    "intro": "I build and support healthtech systems with PHP, Laravel, Livewire and CodeIgniter, and I also build with Java — RESTful APIs, secure authentication and well-tuned MySQL and PostgreSQL databases. Before writing code I spent four years as a hospital pharmacy technician, so I know the clinical workflows the software has to serve.",
+    "headline": "I build secure back ends in PHP and Java.",
+    "intro": "I build back-end systems in PHP (Laravel, Livewire and CodeIgniter) and Java — RESTful APIs, secure authentication and well-tuned MySQL and PostgreSQL databases. Before writing code I spent four years as a hospital pharmacy technician, so I know the real-world workflows the software has to serve.",
     "email": "chinweokwu727@gmail.com",
     "resumeUrl": "",
     "socials": [
@@ -21,7 +21,7 @@
     ]
   },
   "about": [
-    "I'm a full-stack developer with a backend focus at Bravo Health Limited, where I'm part of the team that develops, maintains and deploys Healthwyse and the LMS application. Day to day I build Laravel back ends, design REST APIs and third-party integrations, and tune MySQL and PostgreSQL schemas and queries — always with patient data protection and NDPR compliance in mind.",
+    "I'm a full-stack developer with a backend focus at Bravo Health Limited, where I'm part of the team that develops, maintains and deploys Healthwyse and the LMS application. Day to day I build Laravel back ends, design REST APIs and third-party integrations, and tune MySQL and PostgreSQL schemas and queries — always with patient data protection and NDPR compliance in mind. Alongside PHP I build in Java: my Vehicle Daily Tax system is written in plain Java 21 with the JDK's HTTP server, JDBC and PostgreSQL, with no framework.",
     "I also work directly with clients: onboarding new sites, supporting go-lives, and troubleshooting incidents over WhatsApp and remote desktop until the root cause is found and fixed. Explaining technical problems in plain language is a big part of the job, and something I learned long before I became a developer.",
     "From 2021 to 2025 I was a pharmacy technician at Lily Hospitals, dispensing prescriptions, managing stock and serving patients and HMO clients. That background gives me an eye for accuracy and a real understanding of how clinical staff use software. I'm currently studying for a BSc in Computer Science at Ahmadu Bello University."
   ],
