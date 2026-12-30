@@ -169,36 +169,6 @@
       "repo": ""
     },
     {
-      "title": "AASDI NGO Platform",
-      "tag": "Laravel · Non-profit",
-      "summary": "A website and operations platform for an NGO: programmes, impact, events and news on the public site, plus online donations, a donor ledger, newsletters, volunteer requests and beneficiary records behind it.",
-      "description": [
-        "Supporters see a professional website with the organisation's programmes, impact stories, research, events and transparency reports, and can donate online through Flutterwave, volunteer or apply to partner. Every page is edited from an admin studio, so the team never needs a developer to update content.",
-        "Behind the site, staff manage donors, newsletters, requests and records for the people they serve. Outreach teams can print intake forms, fill them in on paper and scan them back in, and the system reads each form with OCR and fills in the record for checking. I built it with Laravel 13, Livewire and Filament on PostgreSQL."
-      ],
-      "features": [
-        "Editable public site: programmes, impact, research, news, events, gallery, partners, governance and custom pages, with a sitemap",
-        "Flutterwave donations with server-side confirmation, anonymous giving and a donor ledger with running balances",
-        "Newsletters with double opt-in, scheduling, open, click and bounce tracking and one-click unsubscribe",
-        "Volunteer, partnership and programme requests tracked from new to contacted to closed",
-        "Beneficiary records with vital signs over time, custom fields and OCR-scanned paper intake forms",
-        "Roles and permissions, two-factor sign-in or passkeys, and a full audit log"
-      ],
-      "stack": [
-        "PHP 8.3",
-        "Laravel 13",
-        "Livewire 4",
-        "Filament 5",
-        "PostgreSQL",
-        "Tailwind CSS",
-        "Flutterwave",
-        "Tesseract OCR",
-        "Spatie Permission"
-      ],
-      "live": "",
-      "repo": ""
-    },
-    {
       "title": "Vehicle Daily Tax",
       "tag": "Java · SIWES project",
       "summary": "A system for collecting and enforcing daily vehicle tax — owners register vehicles and buy tickets online, and enforcement staff confirm payment by scanning a QR code.",
