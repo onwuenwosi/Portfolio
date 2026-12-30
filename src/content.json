@@ -21,7 +21,7 @@
     ]
   },
   "about": [
-    "I'm a full-stack developer with a backend focus at Bravo Health Limited, where I'm part of the team that develops, maintains and deploys Healthwyse and the LMS application. Day to day I build Laravel back ends, design REST APIs and third-party integrations, and tune MySQL and PostgreSQL schemas and queries — always with patient data protection and NDPR compliance in mind. Alongside PHP I build in Java: my Vehicle Daily Tax system is written in plain Java 21 with the JDK's HTTP server, JDBC and PostgreSQL, with no framework.",
+    "I'm a full-stack developer with a backend focus at Bravo Health Limited, where I'm part of the team that develops, maintains and deploys Healthwyse and the LMS application. Day to day I build Laravel back ends, design REST APIs and third-party integrations, and tune MySQL and PostgreSQL schemas and queries — always with patient data protection and NDPR compliance in mind. Alongside PHP I build in Java: my Vehicle Daily Tax system is written in plain Java with the JDK's HTTP server, JDBC and PostgreSQL, with no framework.",
     "I also work directly with clients: onboarding new sites, supporting go-lives, and troubleshooting incidents over WhatsApp and remote desktop until the root cause is found and fixed. Explaining technical problems in plain language is a big part of the job, and something I learned long before I became a developer.",
     "From 2021 to 2025 I was a pharmacy technician at Lily Hospitals, dispensing prescriptions, managing stock and serving patients and HMO clients. That background gives me an eye for accuracy and a real understanding of how clinical staff use software. I'm currently studying for a BSc in Computer Science at Ahmadu Bello University."
   ],
@@ -82,7 +82,7 @@
         "Laravel",
         "Livewire",
         "CodeIgniter",
-        "Java 21",
+        "Java",
         "JDBC",
         "Maven",
         "JDK HttpServer",
@@ -226,7 +226,7 @@
         "Separate owner and staff logins, with Administrator and Enforcement officer roles and staff account management"
       ],
       "stack": [
-        "Java 21",
+        "Java",
         "JDK HttpServer",
         "JDBC",
         "PostgreSQL",
