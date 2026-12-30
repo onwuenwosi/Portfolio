@@ -6,7 +6,7 @@
     "location": "Warri, Nigeria",
     "available": true,
     "headline": "I build secure PHP back ends for healthcare software.",
-    "intro": "I build and support healthtech systems with PHP, Laravel, Livewire and CodeIgniter — RESTful APIs, secure authentication and well-tuned MySQL and PostgreSQL databases. Before writing code I spent four years as a hospital pharmacy technician, so I know the clinical workflows the software has to serve.",
+    "intro": "I build and support healthtech systems with PHP, Laravel, Livewire and CodeIgniter, and I also build with Java — RESTful APIs, secure authentication and well-tuned MySQL and PostgreSQL databases. Before writing code I spent four years as a hospital pharmacy technician, so I know the clinical workflows the software has to serve.",
     "email": "chinweokwu727@gmail.com",
     "resumeUrl": "",
     "socials": [
@@ -83,8 +83,19 @@
         "Livewire",
         "CodeIgniter",
         "RESTful APIs",
-        "Authentication",
-        "Java (working knowledge)"
+        "Authentication"
+      ]
+    },
+    {
+      "group": "Java",
+      "items": [
+        "Java 21",
+        "Object-oriented programming",
+        "JDBC",
+        "JDK HttpServer",
+        "Maven",
+        "PostgreSQL with Java",
+        "ZXing (QR codes)"
       ]
     },
     {
@@ -114,9 +125,70 @@
   ],
   "projects": [
     {
+      "title": "myPharma",
+      "tag": "Laravel · Pharmacy & retail",
+      "featured": true,
+      "summary": "A complete business system for pharmacies and supermarkets: point of sale, batch and expiry stock control, prescriptions, customer and supplier accounts, VAT and live reports, on any device.",
+      "description": [
+        "myPharma runs a pharmacy or store from the till to the stock room to the end-of-month figures. Cashiers sell from a fast, touch-friendly counter screen that reads 2D pharmaceutical barcodes, stock is tracked by batch and expiry and sold oldest-expiry-first, and owners see revenue, profit, stock alerts and what customers and suppliers owe on a live dashboard.",
+        "I built it with Laravel 12 and Livewire 4 on PostgreSQL. Staff have their own logins, roles and permissions, every important action is logged, payments are voided with a reason instead of deleted, and the app guards against two cashiers clashing on the same order."
+      ],
+      "features": [
+        "Point of sale and pharmacy dispensing with barcode scanning, cash, POS, transfer and account payments, receipts and returns",
+        "Batch and expiry tracking, bin cards, stock takes, re-order levels from real sales, and daily low-stock and expiry emails",
+        "Prescriptions, prescription-only flags, allergy warnings and a witnessed controlled-drugs register",
+        "Retail and wholesale price lists, dated promotions applied automatically, and 7.5% VAT with a VAT return report",
+        "Customer and supplier accounts with credit limits, PDF statements and invoices, and overdue reminders",
+        "Cash-drawer shifts, approved expenses, profit by product, category or cashier, and Excel exports"
+      ],
+      "stack": [
+        "PHP 8.2",
+        "Laravel 12",
+        "Livewire 4",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Laravel Reverb",
+        "Spatie Permission",
+        "DomPDF",
+        "Laravel Excel",
+        "Docker"
+      ],
+      "live": "",
+      "repo": ""
+    },
+    {
+      "title": "myLab",
+      "tag": "Laravel · Laboratory",
+      "featured": false,
+      "summary": "A management system for medical laboratories and diagnostic centres: patients, test orders, samples, validated results, quality control, blood bank and billing, plus a portal for referring hospitals.",
+      "description": [
+        "myLab follows every patient from the front desk to the lab bench to the cash point. Patients can register themselves by scanning a QR code, orders move through a live waiting list, results are entered from templates and validated by a scientist, and validated results are sent to patients as a secure, expiring link by email or WhatsApp.",
+        "Hospitals and clinics that send work to the lab get their own portal to register patients, send test and blood requests at their own prices, and read results, while the lab bills them on account. I built it with Laravel and Livewire, with each lab's data kept in its own separate database."
+      ],
+      "features": [
+        "Patient registration, QR self-registration, duplicate warnings and a full electronic record and result history",
+        "Result templates with reference ranges, scientist validation, and critical values that must be acknowledged before release",
+        "Quality control checked against Westgard rules, with Levey-Jennings charts and notes on rejected runs",
+        "Hospital portal for requests, per-hospital price lists and running hospital accounts",
+        "Blood bank with donor screening, deferrals, component stock and expiry-aware issuing",
+        "Reagents deducted from stock per test, equipment maintenance alerts, turnaround-time reports and role-based dashboards"
+      ],
+      "stack": [
+        "PHP 8",
+        "Laravel",
+        "Livewire",
+        "Tailwind CSS",
+        "Laravel Reverb",
+        "Laravel Octane",
+        "Spatie Permission"
+      ],
+      "live": "",
+      "repo": ""
+    },
+    {
       "title": "Vehicle Daily Tax",
       "tag": "Java · SIWES project",
-      "featured": true,
+      "featured": false,
       "summary": "A system for collecting and enforcing daily vehicle tax — owners register vehicles and buy tickets online, and enforcement staff confirm payment by scanning a QR code.",
       "description": [
         "Vehicle owners register their vehicles, buy daily tax tickets for any number of days and pay through a simulated Remita gateway. Each paid ticket gets a QR code and ticket number that enforcement officers can scan or type in the field to confirm it is valid.",
