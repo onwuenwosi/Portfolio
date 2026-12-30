@@ -79,13 +79,7 @@
       "group": "Back end",
       "items": [
         "PHP",
-        "Laravel",
-        "Livewire",
-        "CodeIgniter",
         "Java",
-        "JDBC",
-        "Maven",
-        "JDK HttpServer",
         "RESTful APIs",
         "Authentication"
       ]
