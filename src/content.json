@@ -82,20 +82,12 @@
         "Laravel",
         "Livewire",
         "CodeIgniter",
+        "Java 21",
+        "JDBC",
+        "Maven",
+        "JDK HttpServer",
         "RESTful APIs",
         "Authentication"
-      ]
-    },
-    {
-      "group": "Java",
-      "items": [
-        "Java 21",
-        "Object-oriented programming",
-        "JDBC",
-        "JDK HttpServer",
-        "Maven",
-        "PostgreSQL with Java",
-        "ZXing (QR codes)"
       ]
     },
     {
