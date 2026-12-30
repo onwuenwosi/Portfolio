@@ -112,7 +112,6 @@
     {
       "title": "myPharma",
       "tag": "Laravel · Pharmacy & retail",
-      "featured": true,
       "summary": "A complete business system for pharmacies and supermarkets: point of sale, batch and expiry stock control, prescriptions, customer and supplier accounts, VAT and live reports, on any device.",
       "description": [
         "myPharma runs a pharmacy or store from the till to the stock room to the end-of-month figures. Cashiers sell from a fast, touch-friendly counter screen that reads 2D pharmaceutical barcodes, stock is tracked by batch and expiry and sold oldest-expiry-first, and owners see revenue, profit, stock alerts and what customers and suppliers owe on a live dashboard.",
@@ -144,7 +143,6 @@
     {
       "title": "myLab",
       "tag": "Laravel · Laboratory",
-      "featured": false,
       "summary": "A management system for medical laboratories and diagnostic centres: patients, test orders, samples, validated results, quality control, blood bank and billing, plus a portal for referring hospitals.",
       "description": [
         "myLab follows every patient from the front desk to the lab bench to the cash point. Patients can register themselves by scanning a QR code, orders move through a live waiting list, results are entered from templates and validated by a scientist, and validated results are sent to patients as a secure, expiring link by email or WhatsApp.",
@@ -173,7 +171,6 @@
     {
       "title": "AASDI NGO Platform",
       "tag": "Laravel · Non-profit",
-      "featured": false,
       "summary": "A website and operations platform for an NGO: programmes, impact, events and news on the public site, plus online donations, a donor ledger, newsletters, volunteer requests and beneficiary records behind it.",
       "description": [
         "Supporters see a professional website with the organisation's programmes, impact stories, research, events and transparency reports, and can donate online through Flutterwave, volunteer or apply to partner. Every page is edited from an admin studio, so the team never needs a developer to update content.",
@@ -204,7 +201,6 @@
     {
       "title": "Vehicle Daily Tax",
       "tag": "Java · SIWES project",
-      "featured": true,
       "summary": "A system for collecting and enforcing daily vehicle tax — owners register vehicles and buy tickets online, and enforcement staff confirm payment by scanning a QR code.",
       "description": [
         "Vehicle owners register their vehicles, buy daily tax tickets for any number of days and pay through a simulated Remita gateway. Each paid ticket gets a QR code and ticket number that enforcement officers can scan or type in the field to confirm it is valid.",

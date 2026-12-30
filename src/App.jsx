@@ -299,10 +299,9 @@ function Projects() {
     <Section id="projects" kicker={kicker('projects')} title="Things I've built">
       <div className="projects-grid">
         {projects.map((p) => (
-          <article className={`card project ${p.featured ? 'featured' : ''}`} key={p.title}>
+          <article className="card project" key={p.title}>
             <div className="project-top">
               <span className="tag">{p.tag}</span>
-              {p.featured && <span className="tag tag-accent">Featured</span>}
             </div>
             <h3>
               <button className="project-open" onClick={() => setOpen(p)}>
