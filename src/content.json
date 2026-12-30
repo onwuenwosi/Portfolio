@@ -4,11 +4,11 @@
     "initials": "CO",
     "role": "Backend-focused Full-Stack Developer",
     "location": "Warri, Nigeria",
-    "available": true,
+    "available": false,
     "headline": "I build secure back ends in PHP and Java.",
     "intro": "I build back-end systems in PHP (Laravel, Livewire and CodeIgniter) and Java — RESTful APIs, secure authentication and well-tuned MySQL and PostgreSQL databases. Before writing code I spent four years as a hospital pharmacy technician, so I know the real-world workflows the software has to serve.",
     "email": "chinweokwu727@gmail.com",
-    "resumeUrl": "",
+    "resumeUrl": "Chinweokwu-Onwuenwosi-CV.pdf",
     "socials": [
       {
         "label": "LinkedIn",
